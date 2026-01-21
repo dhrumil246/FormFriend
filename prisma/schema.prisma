@@ -1,0 +1,128 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum FormStatus {
+  ACTIVE
+  ARCHIVED
+  DRAFT
+}
+
+enum SessionStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+  ERROR
+}
+
+enum ConversationChannel {
+  WEB
+  API
+  EMAIL
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+  TOOL
+}
+
+enum ValidationStatus {
+  PENDING
+  PASSED
+  FAILED
+}
+
+model Form {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  version     Int        @default(1)
+  schemaJson  Json
+  uiSchemaJson Json?
+  status      FormStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
+
+  sessions    Session[]
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Session {
+  id          String        @id @default(cuid())
+  formId      String
+  status      SessionStatus @default(ACTIVE)
+  locale      String?
+  source      String?
+  metadata    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  completedAt DateTime?
+  deletedAt   DateTime?
+
+  form        Form          @relation(fields: [formId], references: [id])
+  conversations Conversation[]
+  validations Validation[]
+
+  @@index([formId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model Conversation {
+  id        String               @id @default(cuid())
+  sessionId String
+  channel   ConversationChannel  @default(WEB)
+  state     Json?
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  session   Session              @relation(fields: [sessionId], references: [id])
+  messages  Message[]
+
+  @@index([sessionId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           MessageRole
+  content        String
+  tokens         Int?
+  createdAt      DateTime     @default(now())
+
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+
+  @@index([conversationId])
+  @@index([role])
+}
+
+model Validation {
+  id        String           @id @default(cuid())
+  sessionId String
+  status    ValidationStatus @default(PENDING)
+  summary   String?
+  issues    Json?
+  source    String?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  session   Session          @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([status])
+}

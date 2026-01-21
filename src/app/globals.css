@@ -24,3 +24,248 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components {
+  .ui-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .ui-button--primary {
+    @apply bg-zinc-900 text-white hover:bg-zinc-800;
+  }
+  .ui-button--secondary {
+    @apply bg-zinc-100 text-zinc-900 hover:bg-zinc-200;
+  }
+  .ui-button--ghost {
+    @apply border border-zinc-200 text-zinc-700 hover:bg-zinc-50;
+  }
+  .ui-button--danger {
+    @apply bg-red-600 text-white hover:bg-red-500;
+  }
+  .ui-button--sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .ui-button--md {
+    @apply px-4 py-2 text-sm;
+  }
+  .ui-button--lg {
+    @apply px-5 py-2.5 text-base;
+  }
+  .ui-button--loading {
+    @apply opacity-80;
+  }
+
+  .ui-input,
+  .ui-select,
+  .ui-textarea {
+    @apply w-full rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-900 shadow-sm transition focus:border-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-200;
+  }
+  .ui-input--error,
+  .ui-select--error,
+  .ui-textarea--error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm;
+  }
+  .ui-card--subtle {
+    @apply bg-zinc-50;
+  }
+  .ui-card--outline {
+    @apply border-dashed;
+  }
+  .ui-card--sm {
+    @apply p-4;
+  }
+  .ui-card--md {
+    @apply p-6;
+  }
+  .ui-card--lg {
+    @apply p-8;
+  }
+  .ui-card__header {
+    @apply mb-4 space-y-1;
+  }
+  .ui-card__title {
+    @apply text-lg font-semibold text-zinc-900;
+  }
+  .ui-card__description {
+    @apply text-sm text-zinc-500;
+  }
+  .ui-card__content {
+    @apply space-y-4;
+  }
+  .ui-card__footer {
+    @apply mt-6;
+  }
+
+  .ui-badge {
+    @apply inline-flex items-center rounded-full border border-transparent px-3 py-1 text-xs font-medium;
+  }
+  .ui-badge--neutral {
+    @apply bg-zinc-100 text-zinc-700;
+  }
+  .ui-badge--success {
+    @apply bg-emerald-100 text-emerald-700;
+  }
+  .ui-badge--warning {
+    @apply bg-amber-100 text-amber-700;
+  }
+  .ui-badge--error {
+    @apply bg-red-100 text-red-700;
+  }
+  .ui-badge--info {
+    @apply bg-blue-100 text-blue-700;
+  }
+  .ui-badge--sm {
+    @apply px-2.5 py-0.5 text-[11px];
+  }
+  .ui-badge--md {
+    @apply px-3 py-1 text-xs;
+  }
+
+  .ui-spinner {
+    @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-700;
+  }
+
+  .ui-error {
+    @apply text-sm text-red-600;
+  }
+
+  .ui-alert {
+    @apply rounded-xl border border-zinc-200 bg-white p-4 text-sm text-zinc-800;
+  }
+  .ui-alert--error {
+    @apply border-red-200 bg-red-50 text-red-700;
+  }
+  .ui-alert--warning {
+    @apply border-amber-200 bg-amber-50 text-amber-700;
+  }
+  .ui-alert--info {
+    @apply border-blue-200 bg-blue-50 text-blue-700;
+  }
+  .ui-alert--success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+  .ui-alert__title {
+    @apply font-semibold;
+  }
+  .ui-alert__list {
+    @apply mt-2 list-disc space-y-1 pl-4;
+  }
+
+  .chat-container {
+    @apply space-y-3;
+  }
+  .chat-empty {
+    @apply rounded-xl border border-dashed border-zinc-200 p-6 text-center text-sm text-zinc-500;
+  }
+  .chat-message {
+    @apply flex;
+  }
+  .chat-message--user {
+    @apply justify-end;
+  }
+  .chat-message--assistant {
+    @apply justify-start;
+  }
+  .chat-message__bubble {
+    @apply max-w-[75%] rounded-2xl px-4 py-3 text-sm shadow-sm;
+  }
+  .chat-message--user .chat-message__bubble {
+    @apply bg-zinc-900 text-white;
+  }
+  .chat-message--assistant .chat-message__bubble {
+    @apply bg-zinc-100 text-zinc-800;
+  }
+  .chat-message__content {
+    @apply leading-relaxed;
+  }
+  .chat-message__timestamp {
+    @apply mt-2 block text-[11px] text-zinc-400;
+  }
+  .chat-input {
+    @apply mt-4 flex flex-col gap-3 sm:flex-row;
+  }
+  .typing-indicator {
+    @apply inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-2;
+  }
+  .typing-indicator__dot {
+    @apply h-2 w-2 animate-bounce rounded-full bg-zinc-400;
+  }
+  .typing-indicator__dot:nth-child(2) {
+    @apply [animation-delay:120ms];
+  }
+  .typing-indicator__dot:nth-child(3) {
+    @apply [animation-delay:240ms];
+  }
+
+  .form-progress {
+    @apply rounded-2xl border border-zinc-200 bg-white p-4;
+  }
+  .form-progress__title {
+    @apply text-sm font-semibold text-zinc-900;
+  }
+  .form-progress__list {
+    @apply mt-4 space-y-3;
+  }
+  .form-progress__item {
+    @apply flex items-center gap-3 text-sm text-zinc-500;
+  }
+  .form-progress__indicator {
+    @apply h-2.5 w-2.5 rounded-full border border-zinc-300;
+  }
+  .form-progress__item--active {
+    @apply text-zinc-900;
+  }
+  .form-progress__item--active .form-progress__indicator {
+    @apply bg-zinc-900 border-zinc-900;
+  }
+  .form-progress__item--complete {
+    @apply text-emerald-600;
+  }
+  .form-progress__item--complete .form-progress__indicator {
+    @apply bg-emerald-500 border-emerald-500;
+  }
+
+  .field-status {
+    @apply flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm;
+  }
+  .field-status__label {
+    @apply font-medium text-zinc-800;
+  }
+  .field-status__pill {
+    @apply rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-600;
+  }
+  .field-status__hint {
+    @apply mt-2 text-xs text-zinc-400;
+  }
+  .field-status--complete .field-status__pill {
+    @apply bg-emerald-100 text-emerald-700;
+  }
+  .field-status--error .field-status__pill {
+    @apply bg-red-100 text-red-700;
+  }
+  .field-status--warning .field-status__pill {
+    @apply bg-amber-100 text-amber-700;
+  }
+
+  .showcase {
+    @apply space-y-12;
+  }
+  .showcase__section {
+    @apply space-y-6;
+  }
+  .showcase__title {
+    @apply text-2xl font-semibold;
+  }
+  .showcase__grid {
+    @apply grid gap-6 lg:grid-cols-3;
+  }
+  .showcase__row {
+    @apply flex flex-wrap gap-3;
+  }
+  .showcase__stack {
+    @apply flex flex-col gap-3;
+  }
+}
